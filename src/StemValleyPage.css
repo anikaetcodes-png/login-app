@@ -1,0 +1,248 @@
+/* StemValleyPage.css - Dark Elegant Theme */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+    --bg-matte: #0a0a0a;
+    --card-dark: #141414;
+    --text-gold: #d4af37;
+    --text-platinum: #e4e4e7;
+    --text-muted: #a1a1aa;
+    --gold-gradient: linear-gradient(135deg, #f3e5ab 0%, #d4af37 100%);
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+.sv-container {
+    font-family: var(--font-body);
+    color: var(--text-platinum);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    background-color: var(--bg-matte);
+}
+
+/* Hide the Mesh BG from previous theme */
+.sv-mesh-bg {
+    display: none;
+}
+
+/* --- Navbar (Stealth) --- */
+.sv-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sv-logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.sv-user-menu {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.sv-email {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.sv-logout-btn {
+    padding: 0.6rem 1.4rem;
+    background: transparent;
+    color: var(--text-gold);
+    border: 1px solid var(--text-gold);
+    border-radius: 2px;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.sv-logout-btn:hover {
+    background: var(--text-gold);
+    color: #000;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+/* --- Hero (Luxury) --- */
+.sv-hero {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 6rem auto 4rem;
+    padding: 0 2rem;
+    text-align: center;
+    animation: fadeUp 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.sv-hero h1 {
+    font-family: var(--font-heading);
+    font-size: 5rem;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    color: white;
+    letter-spacing: -1px;
+}
+
+.sv-hero span {
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-style: italic;
+    padding-right: 10px;
+}
+
+.sv-hero p {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 500px;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+.sv-cta-btn {
+    padding: 1.2rem 3.5rem;
+    background: var(--text-platinum);
+    color: #000;
+    border: none;
+    border-radius: 0;
+    /* Sharp corners for luxury feel */
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.sv-cta-btn:hover {
+    background: var(--text-gold);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Sections (Dark Cards) --- */
+.sv-about,
+.sv-services {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto 6rem;
+    padding: 0 2rem;
+}
+
+.sv-about h2,
+.sv-services h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 4rem;
+    color: white;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.sv-about p {
+    font-size: 1.4rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    font-weight: 300;
+}
+
+/* Grid */
+.sv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.sv-card {
+    background: var(--card-dark);
+    padding: 3.5rem 2.5rem;
+    transition: all 0.5s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 1px solid transparent;
+    position: relative;
+}
+
+.sv-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(212, 175, 55, 0.3);
+    /* Subtle gold border on hover */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.sv-card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: var(--text-gold);
+    /* Gold icons */
+    filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.2));
+}
+
+.sv-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: white;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+.sv-card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+.sv-footer {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #52525b;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
